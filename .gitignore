@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Model weights, LoRAs & compiled engine artifacts (never commit!)
+*.basalt
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.prof
+build/
+bin/
+
+# Logs, PIDs & local secrets
+*.log
+.env
+.env.*
+*.pid
+.basalt.*
+.sglang.*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

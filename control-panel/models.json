@@ -1,0 +1,43 @@
+{
+  "wsl_distro": "Ubuntu",
+  "port": 30000,
+  "ui_port": 8765,
+  "models": [
+    {
+      "id": "basalt-v073-256k",
+      "name": "Basalt v0.7.3 · 256K NVFP4 KV · 8-Agent Swarm",
+      "badge": "New · Tensor-Core NVFP4 KV",
+      "description": "Upstream v0.7.3 with Tensor-Core NVFP4 KV, batched DFlash2 CUDA graphs, short-prompt folding, 4 GiB pinned conv cache, dynamic Vision + Video, 256K × 8 slots.",
+      "start_cmd": "~/llm/qwen4-basalt/start.sh v073_256k",
+      "stop_cmd": "~/llm/qwen4-basalt/stop.sh",
+      "api_model": "RadixArk/Qwen4-35B-A3B-NVFP4"
+    },
+    {
+      "id": "basalt-v073-512k",
+      "name": "Basalt v0.7.3 · 512K NVFP4 KV · Ultra-Long",
+      "badge": "512K Context",
+      "description": "Half-million-token context on one RTX 5090 via Tensor-Core NVFP4 KV, 8 concurrent slots, 4 GiB pinned conversation cache, dynamic Vision + Video.",
+      "start_cmd": "~/llm/qwen4-basalt/start.sh v073_512k",
+      "stop_cmd": "~/llm/qwen4-basalt/stop.sh",
+      "api_model": "RadixArk/Qwen4-35B-A3B-NVFP4"
+    },
+    {
+      "id": "basalt-rc3-hermes-64k",
+      "name": "Basalt RC3 + Hermes LoRA · 64K · 8-Agent Swarm",
+      "badge": "Hermes LoRA · RC3",
+      "description": "aktor-lab RTX 5090 RC3 (e5b12041) + load-time Hermes-adapted LoRA + q80p_2048=1, INT8 KV, dynamic Vision + Video, 64K × 8 slots.",
+      "start_cmd": "~/llm/qwen4-basalt/start.sh rc3_hermes_64k",
+      "stop_cmd": "~/llm/qwen4-basalt/stop.sh",
+      "api_model": "RadixArk/Qwen4-35B-A3B-NVFP4"
+    },
+    {
+      "id": "basalt-rc3-hermes-131k",
+      "name": "Basalt RC3 + Hermes LoRA · 131K · 8-Agent Swarm",
+      "badge": "Hermes LoRA · 131K",
+      "description": "aktor-lab RTX 5090 RC3 (e5b12041) + load-time Hermes-adapted LoRA + q80p_2048=1, INT8 KV, dynamic Vision + Video, 131K × 8 slots.",
+      "start_cmd": "~/llm/qwen4-basalt/start.sh rc3_hermes_131k",
+      "stop_cmd": "~/llm/qwen4-basalt/stop.sh",
+      "api_model": "RadixArk/Qwen4-35B-A3B-NVFP4"
+    }
+  ]
+}

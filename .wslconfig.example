@@ -1,0 +1,5 @@
+# Copy to %USERPROFILE%\.wslconfig on Windows, then run `wsl --shutdown`.
+# Required for hosting the 20.3 GiB PLE n-gram table in WSL RAM with room to spare.
+[wsl2]
+memory=48GB
+swap=16GB

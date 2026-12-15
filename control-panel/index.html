@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en" data-brand="bmw">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RTX 5090 — Telemetry &amp; Control</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,700;0,9..40,900&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   DESIGN SYSTEM 1 (DEFAULT): BMW CI2020 — templates/bmw.md
+   - Zero border-radius everywhere (0px angular German engineering)
+   - DM Sans (BMWTypeNextLatin substitute): strict 300 / 400 / 700 / 900 extremes
+   - Tight line-heights (1.15 - 1.30)
+   - Singular accent: BMW Blue (#1c69d4 / focus #0653b6) — interactive only
+   - Showroom dark top cockpit (#0f0f0f) alternating with pure white (#ffffff)
+   - Zero shadows, zero gradients, zero glassmorphism
+   ========================================================================== */
+:root,
+html[data-brand="bmw"] {
+  --site-context-theme-color: #ffffff;
+  --site-context-highlight-color: #1c69d4;
+  --site-context-focus-color: #0653b6;
+  --site-context-metainfo-color: #757575;
+
+  --font-display: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --nav-bg: #0a0a0a;
+  --nav-blur: none;
+  --nav-border: 1px solid #262626;
+  --nav-height: 60px;
+  --nav-weight: 900;
+  --nav-size: 14px;
+
+  --band-dark-bg: #0f0f0f;
+  --band-dark-surface: #181818;
+  --band-dark-border: #2a2a2a;
+  --band-dark-ink: #ffffff;
+  --band-dark-muted: #9a9a9a;
+
+  --band-light-bg: #ffffff;
+  --band-light-surface: #ffffff;
+  --band-light-subtle: #f6f6f6;
+  --band-light-border: #e2e2e2;
+  --band-light-ink: #262626;
+  --band-light-muted: #757575;
+
+  --accent: #1c69d4;
+  --accent-hover: #0653b6;
+  --accent-on-dark: #1c69d4;
+  --link-light: #1c69d4;
+
+  --radius-card: 0px;
+  --radius-btn: 0px;
+  --radius-pill: 0px;
+  --radius-bar: 0px;
+  --shadow-card: none;
+
+  --display-weight: 300;
+  --display-transform: uppercase;
+  --display-tracking: 0.04em;
+  --display-lh: 1.15;
+  --heading-weight: 400;
+  --heading-lh: 1.25;
+  --body-lh: 1.25;
+  --body-tracking: 0;
+  --container-max: 1360px;
+
+  --chart-primary: #1c69d4;
+  --chart-secondary: #262626;
+  --chart-tertiary: #757575;
+  --chart-grid: #e6e6e6;
+}
+
+/* ==========================================================================
+   DESIGN SYSTEM 2: APPLE — templates/apple.md
+   - System SF Pro optical stack (Display 600 tight -0.28px / Text 400 -0.22px)
+   - Sticky translucent dark glass nav (48px, rgba(0,0,0,0.8) + blur 20px)
+   - Binary Pure Black (#000000) & Light Gray (#f5f5f7) scenes
+   - Borderless dark cards (#1d1d1f) & soft diffused light cards (12px radius)
+   - Apple Blue (#0071e3 / #2997ff on dark) singular accent + 980px pill CTAs
+   - No weight 900, no uppercase shouting, no decorative borders
+   ========================================================================== */
+html[data-brand="apple"] {
+  --site-context-theme-color: #f5f5f7;
+  --site-context-highlight-color: #0071e3;
+  --site-context-focus-color: #0071e3;
+  --site-context-metainfo-color: rgba(0, 0, 0, 0.56);
+
+  --font-display: system-ui, -apple-system, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: system-ui, -apple-system, 'SF Pro Text', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --nav-bg: rgba(0, 0, 0, 0.8);
+  --nav-blur: saturate(180%) blur(20px);
+  --nav-border: 1px solid rgba(255, 255, 255, 0.08);
+  --nav-height: 48px;
+  --nav-weight: 400;
+  --nav-size: 12px;
+
+  --band-dark-bg: #000000;
+  --band-dark-surface: #1d1d1f;
+  --band-dark-border: transparent;
+  --band-dark-ink: #ffffff;
+  --band-dark-muted: rgba(255, 255, 255, 0.64);
+
+  --band-light-bg: #f5f5f7;
+  --band-light-surface: #ffffff;
+  --band-light-subtle: #fafafc;
+  --band-light-border: transparent;
+  --band-light-ink: #1d1d1f;
+  --band-light-muted: rgba(0, 0, 0, 0.56);
+
+  --accent: #0071e3;
+  --accent-hover: #0077ed;
+  --accent-on-dark: #2997ff;
+  --link-light: #0066cc;
+
+  --radius-card: 18px;
+  --radius-btn: 980px;
+  --radius-pill: 980px;
+  --radius-bar: 980px;
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.045), 0 1px 2px rgba(0, 0, 0, 0.03);
+
+  --display-weight: 600;
+  --display-transform: none;
+  --display-tracking: -0.032em;
+  --display-lh: 1.05;
+  --heading-weight: 600;
+  --heading-lh: 1.14;
+  --body-lh: 1.47;
+  --body-tracking: -0.016em;
+  --container-max: 1200px;
+
+  --chart-primary: #0071e3;
+  --chart-secondary: rgba(29, 29, 31, 0.45);
+  --chart-tertiary: rgba(0, 0, 0, 0.44);
+  --chart-grid: rgba(0, 0, 0, 0.06);
+}
+
+/* Apple-only Pro Bento & Studio Polish (BMW untouched) */
+html[data-brand="apple"] nav.topbar {
+  background: rgba(22, 22, 23, 0.82);
+}
+html[data-brand="apple"] .band-dark {
+  padding: 46px 0 50px;
+  background: #000000;
+}
+html[data-brand="apple"] .display-readout {
+  font-size: clamp(46px, 5.4vw, 66px);
+  letter-spacing: -0.038em;
+}
+html[data-brand="apple"] #live-tps {
+  background: linear-gradient(180deg, #ffffff 15%, #a1a1a6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+html[data-brand="apple"] .t-cell,
+html[data-brand="apple"] .expert-panel {
+  background: #1d1d1f;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  padding: 22px 24px;
+}
+html[data-brand="apple"] .t-big {
+  font-size: 38px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+html[data-brand="apple"] .slot-box {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.10);
+}
+html[data-brand="apple"] .slot-box.on {
+  background: #2997ff;
+  box-shadow: 0 0 12px rgba(41, 151, 255, 0.45);
+}
+html[data-brand="apple"] .ex-cell {
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.055);
+}
+html[data-brand="apple"] .band-light {
+  padding: 42px 0 52px;
+}
+html[data-brand="apple"] .spec-strip {
+  padding: 22px 28px;
+  margin-bottom: 20px;
+}
+html[data-brand="apple"] .panel {
+  padding: 24px 26px;
+}
+html[data-brand="apple"] .two-col {
+  gap: 20px;
+  margin-bottom: 20px;
+}
+html[data-brand="apple"] .ops-grid {
+  gap: 20px;
+}
+html[data-brand="apple"] .profile-row {
+  padding: 15px 18px;
+  border-radius: 12px;
+  background: #f5f5f7;
+  transition: background .18s ease, transform .15s ease;
+}
+html[data-brand="apple"] .profile-row:hover {
+  background: #ededf2;
+}
+html[data-brand="apple"] .profile-row.active {
+  background: rgba(0, 113, 227, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(0, 113, 227, 0.22);
+}
+html[data-brand="apple"] table {
+  font-size: 13px;
+}
+html[data-brand="apple"] td {
+  padding: 10px 8px;
+}
+html[data-brand="apple"] .band-console {
+  padding: 28px 0 42px;
+}
+html[data-brand="apple"] pre#logs {
+  background: #1d1d1f;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  padding: 18px 20px;
+}
+
+/* BASE */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--band-light-bg);
+  color: var(--band-light-ink);
+  font-family: var(--font-body);
+  line-height: var(--body-lh);
+  letter-spacing: var(--body-tracking);
+  -webkit-font-smoothing: antialiased;
+}
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.num { font-variant-numeric: tabular-nums; }
+.container { max-width: var(--container-max); margin: 0 auto; padding: 0 32px; }
+@media (max-width: 720px) { .container { padding: 0 18px; } }
+
+/* TOP NAV */
+nav.topbar {
+  position: sticky; top: 0; z-index: 40;
+  height: var(--nav-height);
+  background: var(--nav-bg);
+  backdrop-filter: var(--nav-blur);
+  -webkit-backdrop-filter: var(--nav-blur);
+  border-bottom: var(--nav-border);
+  color: #ffffff;
+}
+.topbar-inner {
+  height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.brand-lockup { display: flex; align-items: center; gap: 14px; }
+.brand-mark { width: 28px; height: 28px; flex: 0 0 28px; display: grid; place-items: center; }
+html[data-brand="bmw"] .brand-mark {
+  border: 1.5px solid #ffffff;
+  font-size: 9px; font-weight: 900; letter-spacing: 0.06em; color: #ffffff;
+}
+html[data-brand="apple"] .brand-mark {
+  width: 10px; height: 10px; flex: 0 0 10px; border-radius: 50%;
+  background: #ffffff; font-size: 0; border: none;
+}
+
+.nav-title {
+  font-size: var(--nav-size); font-weight: var(--nav-weight);
+  letter-spacing: 0.04em; color: #ffffff; white-space: nowrap;
+}
+html[data-brand="bmw"] .nav-title { text-transform: uppercase; font-size: 15px; }
+html[data-brand="apple"] .nav-title { text-transform: none; font-size: 13px; font-weight: 600; letter-spacing: -0.01em; }
+
+.nav-status {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 400; color: rgba(255,255,255,0.82);
+  padding: 4px 10px; border-radius: var(--radius-pill);
+  border: 1px solid rgba(255,255,255,0.22);
+}
+html[data-brand="bmw"] .nav-status { text-transform: uppercase; font-weight: 700; font-size: 11px; letter-spacing: 0.06em; }
+.nav-dot { width: 7px; height: 7px; border-radius: 50%; background: #757575; }
+html[data-brand="bmw"] .nav-dot { border-radius: 0; }
+.nav-status.live .nav-dot { background: var(--accent-on-dark); }
+.nav-status.live { border-color: var(--accent-on-dark); color: #ffffff; }
+
+.nav-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+.brand-switch {
+  display: inline-flex; border: 1px solid rgba(255,255,255,0.25);
+  border-radius: var(--radius-pill); overflow: hidden; padding: 2px; gap: 2px;
+}
+html[data-brand="bmw"] .brand-switch { padding: 0; gap: 0; }
+.brand-switch button {
+  background: transparent; color: rgba(255,255,255,0.68);
+  border: none; padding: 5px 12px; font-size: 11px; font-weight: 700;
+  cursor: pointer; border-radius: var(--radius-pill);
+  letter-spacing: 0.06em; text-transform: uppercase;
+  transition: background .15s, color .15s;
+}
+html[data-brand="apple"] .brand-switch button { text-transform: none; font-weight: 400; letter-spacing: -0.01em; font-size: 12px; padding: 4px 12px; }
+.brand-switch button.on { background: #ffffff; color: #0a0a0a; }
+.brand-switch button:hover:not(.on) { color: #ffffff; }
+
+.nav-btn {
+  background: transparent; color: #ffffff; border: none; cursor: pointer;
+  font-family: var(--font-body); font-size: 12px; font-weight: 700;
+  padding: 6px 12px; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 6px;
+  transition: opacity .15s, background .15s, border-color .15s;
+}
+html[data-brand="bmw"] .nav-btn {
+  text-transform: uppercase; letter-spacing: 0.05em;
+  border-bottom: 1px solid #ffffff; padding: 6px 4px; margin-left: 8px;
+}
+html[data-brand="bmw"] .nav-btn:hover { border-bottom-color: var(--accent); color: #ffffff; }
+html[data-brand="bmw"] .nav-btn.cta {
+  background: var(--accent); border: 1px solid var(--accent); padding: 7px 14px; margin-left: 10px;
+}
+html[data-brand="bmw"] .nav-btn.cta:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+
+html[data-brand="apple"] .nav-btn {
+  font-weight: 400; font-size: 12px; border-radius: 980px;
+  border: 1px solid rgba(255,255,255,0.28); padding: 4px 12px;
+}
+html[data-brand="apple"] .nav-btn:hover { background: rgba(255,255,255,0.12); }
+html[data-brand="apple"] .nav-btn.cta { background: #0071e3; border-color: #0071e3; color: #ffffff; }
+html[data-brand="apple"] .nav-btn.cta:hover { background: #0077ed; }
+
+/* BAND 1: DARK SHOWROOM COCKPIT */
+.band-dark {
+  background: var(--band-dark-bg);
+  color: var(--band-dark-ink);
+  padding: 32px 0 36px;
+  border-bottom: 1px solid var(--band-dark-border);
+}
+html[data-brand="apple"] .band-dark { padding: 38px 0 42px; border-bottom: none; }
+
+.cockpit-head {
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 24px;
+  flex-wrap: wrap; margin-bottom: 26px;
+}
+.eyebrow {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--band-dark-muted); margin-bottom: 8px;
+}
+html[data-brand="apple"] .eyebrow { font-weight: 600; letter-spacing: -0.01em; text-transform: none; font-size: 13px; color: var(--accent-on-dark); }
+
+.display-readout {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 5vw, 60px);
+  font-weight: var(--display-weight);
+  text-transform: var(--display-transform);
+  letter-spacing: var(--display-tracking);
+  line-height: var(--display-lh);
+  margin: 0;
+  display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap;
+}
+.display-unit {
+  font-size: 16px; font-weight: 400; color: var(--band-dark-muted);
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+html[data-brand="apple"] .display-unit { text-transform: none; letter-spacing: -0.01em; font-size: 20px; }
+
+.cockpit-meta-right { display: flex; gap: 28px; flex-wrap: wrap; align-items: flex-end; }
+.mini-kpi .mk-l {
+  font-size: 11px; color: var(--band-dark-muted); text-transform: uppercase; letter-spacing: 0.08em;
+}
+html[data-brand="apple"] .mini-kpi .mk-l { text-transform: none; letter-spacing: -0.01em; font-size: 12px; }
+.mini-kpi .mk-v { font-size: 22px; font-weight: 300; color: #ffffff; margin-top: 3px; line-height: 1.15; }
+html[data-brand="apple"] .mini-kpi .mk-v { font-weight: 600; letter-spacing: -0.02em; }
+
+.telemetry-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px;
+  background: var(--band-dark-border);
+  border: 1px solid var(--band-dark-border);
+}
+html[data-brand="apple"] .telemetry-grid { gap: 14px; background: transparent; border: none; }
+@media (max-width: 1024px) { .telemetry-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .telemetry-grid { grid-template-columns: 1fr; } }
+
+.t-cell { background: var(--band-dark-surface); padding: 20px 22px; border-radius: var(--radius-card); }
+.t-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 12px; }
+.t-label {
+  font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em;
+  color: var(--band-dark-muted);
+}
+html[data-brand="apple"] .t-label { text-transform: none; font-weight: 600; font-size: 13px; letter-spacing: -0.01em; }
+.t-aux { font-size: 12px; color: var(--band-dark-muted); }
+
+.t-big {
+  font-family: var(--font-display);
+  font-size: 36px; font-weight: var(--display-weight); line-height: 1.05;
+  color: #ffffff; letter-spacing: var(--display-tracking);
+}
+.t-big span { font-size: 15px; color: var(--band-dark-muted); margin-left: 2px; font-weight: 400; }
+
+.meter-track {
+  height: 4px; background: rgba(255,255,255,0.12); border-radius: var(--radius-bar);
+  overflow: hidden; display: flex; margin: 14px 0 10px;
+}
+html[data-brand="apple"] .meter-track { height: 6px; background: rgba(255,255,255,0.14); }
+.meter-fill { height: 100%; background: var(--accent-on-dark); transition: width .35s ease; }
+.meter-fill.sec { background: rgba(255,255,255,0.68); }
+.meter-fill.ter { background: rgba(255,255,255,0.28); }
+
+.sub-meters { display: grid; gap: 8px; margin-top: 12px; }
+.sm-row { display: grid; grid-template-columns: 74px 1fr 42px; align-items: center; gap: 8px; font-size: 11.5px; color: var(--band-dark-muted); }
+.sm-row .meter-track { margin: 0; height: 3px; }
+html[data-brand="apple"] .sm-row .meter-track { height: 5px; }
+.sm-row .v { text-align: right; color: #ffffff; font-weight: 400; }
+
+.slot-strip { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; margin: 14px 0 10px; }
+.slot-box { height: 10px; background: rgba(255,255,255,0.10); border-radius: var(--radius-bar); transition: background .2s ease; }
+.slot-box.on { background: var(--accent-on-dark); }
+.t-foot { font-size: 12px; color: var(--band-dark-muted); line-height: 1.35; }
+.t-foot strong { color: #ffffff; font-weight: 700; }
+html[data-brand="apple"] .t-foot strong { font-weight: 600; }
+
+/* Live MoE Expert Activation Matrix */
+.expert-panel {
+  margin-top: 1px;
+  background: var(--band-dark-surface);
+  border: 1px solid var(--band-dark-border);
+  border-top: none;
+  border-radius: var(--radius-card);
+  padding: 16px 22px 18px;
+}
+html[data-brand="apple"] .expert-panel {
+  margin-top: 14px; border: none; padding: 18px 22px 20px;
+}
+.expert-head {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.expert-grid {
+  display: grid;
+  grid-template-columns: repeat(64, minmax(0, 1fr));
+  gap: 2px;
+}
+@media (max-width: 900px) { .expert-grid { grid-template-columns: repeat(32, minmax(0, 1fr)); } }
+.ex-cell {
+  aspect-ratio: 1 / 1;
+  background: rgba(255,255,255,0.06);
+  border-radius: 0px;
+  transition: background-color .22s ease, opacity .22s ease;
+}
+html[data-brand="apple"] .ex-cell { border-radius: 2px; }
+
+/* BAND 2: LIGHT ENGINEERING & OPERATIONS */
+.band-light { background: var(--band-light-bg); color: var(--band-light-ink); padding: 34px 0 42px; }
+
+.spec-strip {
+  display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
+  background: var(--band-light-surface);
+  border: 1px solid var(--band-light-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 18px 24px;
+  margin-bottom: 24px;
+}
+html[data-brand="bmw"] .spec-strip { border-left: none; border-right: none; border-top: 2px solid #262626; padding: 18px 0; }
+.spec-items { display: flex; gap: 32px; flex-wrap: wrap; }
+.spec-item .sl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--band-light-muted); }
+html[data-brand="apple"] .spec-item .sl { text-transform: none; letter-spacing: -0.01em; font-size: 12px; }
+.spec-item .sv { font-size: 20px; font-weight: 700; color: var(--band-light-ink); margin-top: 2px; line-height: 1.2; }
+html[data-brand="bmw"] .spec-item .sv { font-weight: 400; font-size: 22px; }
+html[data-brand="apple"] .spec-item .sv { font-weight: 600; letter-spacing: -0.02em; }
+.spec-item .sv.accent { color: var(--accent); }
+
+.endpoint-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+code.ep {
+  background: var(--band-light-subtle); border: 1px solid var(--band-light-border);
+  padding: 8px 12px; border-radius: var(--radius-btn); font-size: 12.5px; color: var(--band-light-ink);
+}
+html[data-brand="apple"] code.ep { border: none; background: #f5f5f7; padding: 7px 14px; }
+
+.btn-light {
+  cursor: pointer; font-family: var(--font-body); font-size: 13px; font-weight: 700;
+  padding: 9px 18px; border-radius: var(--radius-btn);
+  border: 1px solid var(--band-light-ink); background: transparent; color: var(--band-light-ink);
+  transition: all .15s ease;
+}
+.btn-light:hover { background: var(--band-light-ink); color: #ffffff; }
+.btn-light.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+.btn-light.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn-light:disabled { opacity: 0.4; cursor: not-allowed; }
+html[data-brand="bmw"] .btn-light { text-transform: uppercase; letter-spacing: 0.05em; font-size: 12px; }
+html[data-brand="apple"] .btn-light { font-weight: 400; font-size: 14px; border-color: var(--link-light); color: var(--link-light); padding: 7px 16px; }
+html[data-brand="apple"] .btn-light:hover { background: rgba(0,113,227,0.08); color: var(--link-light); }
+html[data-brand="apple"] .btn-light.primary { background: #0071e3; border-color: #0071e3; color: #ffffff; }
+html[data-brand="apple"] .btn-light.primary:hover { background: #0077ed; }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px; }
+.ops-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 24px; }
+@media (max-width: 1024px) { .two-col, .ops-grid { grid-template-columns: 1fr; } }
+
+.panel {
+  background: var(--band-light-surface);
+  border: 1px solid var(--band-light-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 22px 24px;
+}
+.panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+.panel-title {
+  font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--band-light-ink);
+}
+html[data-brand="apple"] .panel-title { text-transform: none; font-size: 16px; font-weight: 600; letter-spacing: -0.02em; }
+.panel-sub { font-size: 12px; color: var(--band-light-muted); }
+
+.chart-wrap { width: 100%; height: 150px; }
+.chart-wrap svg { width: 100%; height: 100%; display: block; overflow: visible; }
+
+.profile-list { display: grid; gap: 0; }
+html[data-brand="apple"] .profile-list { gap: 10px; }
+
+.profile-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 14px;
+  padding: 15px 0; border-top: 1px solid var(--band-light-border);
+}
+.profile-row:first-child { border-top: none; padding-top: 4px; }
+html[data-brand="apple"] .profile-row { padding: 14px 16px; border: none; border-radius: 10px; background: #f5f5f7; }
+html[data-brand="apple"] .profile-row.active { background: rgba(0, 113, 227, 0.08); }
+
+.p-name { font-size: 14.5px; font-weight: 700; color: var(--band-light-ink); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+html[data-brand="apple"] .p-name { font-weight: 600; letter-spacing: -0.015em; }
+.p-tag {
+  font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+  padding: 2px 7px; border-radius: var(--radius-pill);
+  border: 1px solid var(--band-light-border); color: var(--band-light-muted);
+}
+.p-tag.active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+html[data-brand="apple"] .p-tag { text-transform: none; font-weight: 600; border: none; background: rgba(0,0,0,0.06); }
+html[data-brand="apple"] .p-tag.active { background: #0071e3; color: #ffffff; }
+.p-desc { font-size: 12.5px; color: var(--band-light-muted); margin-top: 4px; line-height: 1.3; }
+.toast { font-size: 12.5px; color: var(--accent); font-weight: 700; min-height: 18px; margin-top: 12px; }
+html[data-brand="apple"] .toast { font-weight: 400; }
+
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th {
+  text-align: left; font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.07em; color: var(--band-light-muted);
+  padding: 8px 8px; border-bottom: 2px solid var(--band-light-ink);
+}
+html[data-brand="apple"] th {
+  text-transform: none; font-weight: 600; font-size: 12px; letter-spacing: -0.01em;
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+td { padding: 9px 8px; border-bottom: 1px solid var(--band-light-border); color: var(--band-light-ink); }
+html[data-brand="apple"] td { border-bottom: 1px solid rgba(0,0,0,0.06); }
+tr:last-child td { border-bottom: none; }
+td.r, th.r { text-align: right; }
+.val-hi { color: var(--accent); font-weight: 700; }
+.empty { padding: 28px 12px; text-align: center; color: var(--band-light-muted); }
+
+/* BAND 3: DARK CONSOLE DRAWER */
+.band-console { background: var(--band-dark-bg); color: var(--band-dark-ink); padding: 24px 0 36px; }
+details summary { cursor: pointer; list-style: none; user-select: none; }
+details summary::-webkit-details-marker { display: none; }
+.console-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-bottom: 12px; border-bottom: 1px solid var(--band-dark-border);
+}
+pre#logs {
+  margin: 14px 0 0; padding: 16px;
+  background: #050505; border: 1px solid var(--band-dark-border);
+  border-radius: var(--radius-card);
+  color: #cfcfcf; font-size: 11.5px; line-height: 1.48;
+  max-height: 240px; overflow: auto; white-space: pre-wrap;
+}
+html[data-brand="apple"] pre#logs { background: #1d1d1f; border: none; color: rgba(255,255,255,0.84); }
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="container topbar-inner">
+    <div class="brand-lockup">
+      <div class="brand-mark" id="brand-mark">5090</div>
+      <div class="nav-title" id="nav-title">RTX 5090 TELEMETRY</div>
+      <div class="nav-status" id="nav-status">
+        <span class="nav-dot"></span>
+        <span id="status-text">CONNECTING</span>
+      </div>
+    </div>
+
+    <div class="nav-right">
+      <div class="brand-switch" role="group" aria-label="Design system">
+        <button id="sw-bmw" class="on" onclick="setBrand('bmw')">BMW</button>
+        <button id="sw-apple" onclick="setBrand('apple')">Apple</button>
+      </div>
+      <a id="basalt-link" class="nav-btn" href="http://127.0.0.1:30000/" target="_blank" style="display:none;">Basalt UI ↗</a>
+      <button class="nav-btn" onclick="doAction('/api/stop')">Stop</button>
+      <button class="nav-btn cta" onclick="doAction('/api/gaming-mode')" title="Stops local LLM and shuts down WSL 2 to reclaim 100% of VRAM and 48 GB RAM">Gaming Mode</button>
+    </div>
+  </div>
+</nav>
+
+<section class="band-dark">
+  <div class="container">
+    <div class="cockpit-head">
+      <div>
+        <div class="eyebrow" id="cockpit-eyebrow">NVIDIA GeForce RTX 5090 · Blackwell SM120 · Basalt NVFP4</div>
+        <h1 class="display-readout num">
+          <span id="live-tps">0.0</span>
+          <span class="display-unit">tok/s <span id="phase-inline">· idle</span></span>
+        </h1>
+      </div>
+      <div class="cockpit-meta-right">
+        <div class="mini-kpi">
+          <div class="mk-l">Session Peak</div>
+          <div class="mk-v mono" id="best-tps">—</div>
+        </div>
+        <div class="mini-kpi">
+          <div class="mk-l">Peak Prefill</div>
+          <div class="mk-v mono" id="prefill-tps">—</div>
+        </div>
+        <div class="mini-kpi">
+          <div class="mk-l">Active Slots</div>
+          <div class="mk-v mono" id="slots-txt">0 / 8</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="telemetry-grid">
+      <div class="t-cell">
+        <div class="t-top">
+          <span class="t-label">GPU Compute</span>
+          <span class="t-aux mono" id="gpu-clocks">— MHz</span>
+        </div>
+        <div class="t-big mono" id="gpu-util-big">0<span>%</span></div>
+        <div class="sub-meters">
+          <div class="sm-row">
+            <span>Mem Ctrl</span>
+            <div class="meter-track"><div id="mem-ctrl-bar" class="meter-fill sec" style="width:0%"></div></div>
+            <span class="v mono" id="mem-ctrl-pct">0%</span>
+          </div>
+          <div class="sm-row">
+            <span>Power</span>
+            <div class="meter-track"><div id="pwr-bar" class="meter-fill" style="width:0%"></div></div>
+            <span class="v mono" id="pwr-pct">0%</span>
+          </div>
+          <div class="sm-row">
+            <span>Fan</span>
+            <div class="meter-track"><div id="fan-bar" class="meter-fill ter" style="width:0%"></div></div>
+            <span class="v mono" id="fan-pct">0%</span>
+          </div>
+        </div>
+        <div class="t-foot" style="margin-top:10px;" id="gpu-therm">—</div>
+      </div>
+
+      <div class="t-cell">
+        <div class="t-top">
+          <span class="t-label">VRAM Allocation</span>
+          <span class="t-aux mono" id="vram-gb">— / 31.8 GiB</span>
+        </div>
+        <div class="t-big mono" id="vram-pct-big">0.0<span>%</span></div>
+        <div class="meter-track">
+          <div id="vram-exp" class="meter-fill" style="width:0%"></div>
+          <div id="vram-kv" class="meter-fill sec" style="width:0%"></div>
+          <div id="vram-oth" class="meter-fill ter" style="width:0%"></div>
+        </div>
+        <div class="t-foot" id="vram-breakdown">—</div>
+      </div>
+
+      <div class="t-cell">
+        <div class="t-top">
+          <span class="t-label">Batch Concurrency</span>
+          <span class="t-aux mono" id="eng-ctx">64K · INT8</span>
+        </div>
+        <div class="t-big mono" id="slot-pct-big">0<span>%</span></div>
+        <div class="slot-strip" id="slot-strip"></div>
+        <div class="t-foot" id="slot-foot">0 active · 0 queued · DFlash2 spec 8</div>
+      </div>
+
+      <div class="t-cell">
+        <div class="t-top">
+          <span class="t-label">System &amp; WSL RAM</span>
+          <span class="t-aux mono" id="host-ram-gb">— / 64 GiB</span>
+        </div>
+        <div class="t-big mono" id="host-ram-pct">0<span>%</span></div>
+        <div class="sub-meters">
+          <div class="sm-row">
+            <span>9800X3D</span>
+            <div class="meter-track"><div id="cpu-bar" class="meter-fill sec" style="width:0%"></div></div>
+            <span class="v mono" id="cpu-pct">0%</span>
+          </div>
+          <div class="sm-row">
+            <span>WSL RAM</span>
+            <div class="meter-track"><div id="wsl-bar" class="meter-fill" style="width:0%"></div></div>
+            <span class="v mono" id="wsl-pct">0%</span>
+          </div>
+        </div>
+        <div class="t-foot" style="margin-top:10px;" id="wsl-foot">—</div>
+      </div>
+    </div>
+
+    <div class="expert-panel">
+      <div class="expert-head">
+        <span class="t-label">Live MoE Expert Routing · Qwen4-35B-A3B (10,240 Experts · 100% VRAM Resident)</span>
+        <span class="t-aux mono" id="expert-summary">0 / 640 buckets firing</span>
+      </div>
+      <div class="expert-grid" id="expert-grid"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band-light">
+  <div class="container">
+    <div class="spec-strip">
+      <div class="spec-items">
+        <div class="spec-item"><div class="sl">Requests</div><div class="sv mono" id="tot-reqs">—</div></div>
+        <div class="spec-item"><div class="sl">Tokens Written</div><div class="sv mono" id="tot-gen">—</div></div>
+        <div class="spec-item"><div class="sl">Prompt Tokens</div><div class="sv mono" id="tot-prompt">—</div></div>
+        <div class="spec-item"><div class="sl">Prefix Cache Hit</div><div class="sv mono accent" id="tot-cache">—</div></div>
+      </div>
+      <div class="endpoint-bar">
+        <code class="ep mono" id="endpoint">http://127.0.0.1:30000/v1</code>
+        <button class="btn-light" onclick="copyEndpoint()">Copy</button>
+        <button class="btn-light primary" onclick="testPrompt()">Benchmark 256 tok</button>
+        <span class="mono" style="font-size:12.5px; color:var(--accent); font-weight:700;" id="test-result"></span>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">Decode Throughput · 60s Trace</span>
+          <span class="panel-sub mono" id="chart-tps-lbl">0.0 tok/s</span>
+        </div>
+        <div class="chart-wrap" id="chart-tps"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">GPU Compute % &amp; Power % · 60s Trace</span>
+          <span class="panel-sub mono" id="chart-gpu-lbl">Util 0% · 0W</span>
+        </div>
+        <div class="chart-wrap" id="chart-gpu"></div>
+      </div>
+    </div>
+
+    <div class="ops-grid">
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">Basalt Engine Profiles</span>
+          <span class="panel-sub mono">Port 30000 · NVFP4</span>
+        </div>
+        <div class="profile-list" id="models-list"></div>
+        <div class="toast" id="toast"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">Recent Inference Requests</span>
+          <span class="panel-sub mono">Last 10 · Live</span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Slot</th>
+                <th class="r">Prompt</th>
+                <th class="r">Cache</th>
+                <th class="r">Output</th>
+                <th class="r">Decode</th>
+                <th class="r">TTFT</th>
+                <th class="r">DFlash2</th>
+              </tr>
+            </thead>
+            <tbody id="req-tbody">
+              <tr><td colspan="7" class="empty">Waiting for live Basalt telemetry...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band-console">
+  <div class="container">
+    <details open>
+      <summary class="console-head">
+        <span class="t-label">Live Engine Output · ~/llm/active.log</span>
+        <span class="t-aux mono">Click to toggle</span>
+      </summary>
+      <pre class="mono" id="logs">Waiting for telemetry...</pre>
+    </details>
+  </div>
+</section>
+
+<script>
+let busy = false;
+let lastData = null;
+
+function setBrand(brand) {
+  document.documentElement.setAttribute('data-brand', brand);
+  localStorage.setItem('rtx5090_brand', brand);
+  document.getElementById('sw-bmw').classList.toggle('on', brand === 'bmw');
+  document.getElementById('sw-apple').classList.toggle('on', brand === 'apple');
+  document.getElementById('nav-title').textContent =
+    brand === 'bmw' ? 'RTX 5090 TELEMETRY' : 'RTX 5090 Studio';
+  if (lastData) { drawCharts(lastData); drawExperts(lastData); }
+}
+
+function drawExperts(d) {
+  const grid = document.getElementById('expert-grid');
+  const sum = document.getElementById('expert-summary');
+  const m = d.metrics || {};
+  const ex = (m.ok && m.experts) ? m.experts : null;
+  const recent = (ex && ex.recent && ex.recent.length) ? ex.recent : new Array(576).fill(0);
+  const isBmw = document.documentElement.getAttribute('data-brand') === 'bmw';
+
+  if (grid.childElementCount !== recent.length) {
+    grid.innerHTML = recent.map(() => '<div class="ex-cell"></div>').join('');
+  }
+  const maxVal = Math.max(1.0, ...recent);
+  const norm = recent.map(v => v / maxVal);
+  const cells = grid.children;
+  let hotCount = 0;
+  for (let i = 0; i < norm.length; i++) {
+    const v = norm[i];
+    if (v <= 0.15) {
+      cells[i].style.backgroundColor = 'rgba(255,255,255,0.06)';
+    } else if (v >= 0.78) {
+      hotCount++;
+      cells[i].style.backgroundColor = '#ffffff';
+    } else {
+      hotCount++;
+      const a = Math.min(1, 0.22 + v * 0.95);
+      cells[i].style.backgroundColor = isBmw
+        ? `rgba(28, 105, 212, ${a.toFixed(2)})`
+        : `rgba(41, 151, 255, ${a.toFixed(2)})`;
+    }
+  }
+  if (ex) {
+    const rawActive = ex.active || hotCount;
+    sum.textContent = `${hotCount} hot / ${recent.length} buckets · ${fmtNum(ex.resident)} / ${fmtNum(ex.total)} in VRAM`;
+  } else {
+    sum.textContent = 'Engine offline';
+  }
+}
+
+(function initBrand() {
+  const saved = localStorage.getItem('rtx5090_brand');
+  setBrand(saved === 'apple' ? 'apple' : 'bmw');
+})();
+
+function fmtNum(n) {
+  if (n >= 1e6) return (n / 1e6).toFixed(2) + 'M';
+  if (n >= 1e3) return (n / 1e3).toFixed(1) + 'K';
+  return String(Math.round(n));
+}
+
+function cssVar(name) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+
+function niceMax(raw, unit) {
+  if (unit === '%') return 100;
+  const target = Math.max(600, raw * 1.1);
+  const step = target <= 800 ? 200 : (target <= 1600 ? 250 : 500);
+  return Math.ceil(target / step) * step;
+}
+
+function smoothPath(pts) {
+  if (pts.length < 2) return '';
+  let d = `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i], p1 = pts[i + 1];
+    const mx = ((p0[0] + p1[0]) / 2).toFixed(1);
+    d += ` C${mx},${p0[1].toFixed(1)} ${mx},${p1[1].toFixed(1)} ${p1[0].toFixed(1)},${p1[1].toFixed(1)}`;
+  }
+  return d;
+}
+
+function renderTrace(elId, series, opts) {
+  const el = document.getElementById(elId);
+  const W = 560, H = 144, padL = 38, padR = 10, padT = 12, padB = 20;
+  const cw = W - padL - padR, ch = H - padT - padB;
+  const peak = Math.max(0, ...series.flatMap(s => s.data));
+  const maxVal = niceMax(peak, opts.unit);
+  const ticks = [0, maxVal * 0.5, maxVal];
+  const gridCol = cssVar('--chart-grid') || '#e5e5e5';
+  const lblCol = cssVar('--chart-tertiary') || '#757575';
+  const isBmw = document.documentElement.getAttribute('data-brand') === 'bmw';
+
+  let grid = ticks.map(v => {
+    const y = padT + ch - (v / maxVal) * ch;
+    const lbl = opts.unit === '%' ? Math.round(v) + '%' : fmtNum(v);
+    return `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="${gridCol}" stroke-width="1"/>
+            <text x="${padL-7}" y="${y+3.5}" text-anchor="end" fill="${lblCol}" font-size="10" font-family="ui-monospace,monospace">${lbl}</text>`;
+  }).join('');
+
+  let defs = '';
+  let paths = '';
+  series.forEach((s, idx) => {
+    const data = s.data && s.data.length ? s.data : [0, 0];
+    const step = cw / Math.max(1, data.length - 1);
+    const pts = data.map((v, i) => [padL + i * step, padT + ch - (Math.max(0, v) / maxVal) * ch]);
+    const line = isBmw
+      ? pts.map((p, i) => (i === 0 ? 'M' : 'L') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')
+      : smoothPath(pts);
+    const area = line + ` L${pts[pts.length-1][0].toFixed(1)},${(padT+ch).toFixed(1)} L${pts[0][0].toFixed(1)},${(padT+ch).toFixed(1)} Z`;
+    const gid = `${elId}_g${idx}`;
+    if (!isBmw && s.fill !== false) {
+      defs += `<linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">
+                 <stop offset="0%" stop-color="${s.color}" stop-opacity="0.22"/>
+                 <stop offset="100%" stop-color="${s.color}" stop-opacity="0.0"/>
+               </linearGradient>`;
+      paths += `<path d="${area}" fill="url(#${gid})"/>`;
+    } else if (isBmw && s.fill !== false) {
+      paths += `<path d="${area}" fill="${s.color}" fill-opacity="0.07"/>`;
+    }
+    paths += `<path d="${line}" fill="none" stroke="${s.color}" stroke-width="${s.width || 2}" stroke-linejoin="${isBmw ? 'miter' : 'round'}" stroke-linecap="${isBmw ? 'butt' : 'round'}" stroke-dasharray="${s.dash || ''}"/>`;
+    const last = pts[pts.length - 1];
+    if (isBmw) {
+      paths += `<rect x="${(last[0]-3).toFixed(1)}" y="${(last[1]-3).toFixed(1)}" width="6" height="6" fill="${s.color}"/>`;
+    } else {
+      paths += `<circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="4" fill="${s.color}"/>`;
+    }
+  });
+
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs>${defs}</defs>${grid}${paths}</svg>`;
+}
+
+function drawCharts(d) {
+  const ch = d.chart_history || {};
+  const g = d.gpu || {};
+  const primary = cssVar('--chart-primary') || '#1c69d4';
+  const secondary = cssVar('--chart-secondary') || '#262626';
+  const tpsArr = ch.tok_s || [0];
+  const utilArr = ch.gpu_util || [0];
+  const pwrLimit = g.ok ? g.power_limit_w : 600;
+  const pwrPctArr = (ch.gpu_power || [0]).map(w => (w / pwrLimit) * 100);
+  renderTrace('chart-tps', [{data: tpsArr, color: primary, width: 2.2}], {minMax: 600, unit: 'tps'});
+  renderTrace('chart-gpu', [
+    {data: utilArr, color: primary, width: 2.2},
+    {data: pwrPctArr, color: secondary, fill: false, width: 1.5, dash: '4 3'}
+  ], {minMax: 100, unit: '%'});
+}
+
+async function refresh() {
+  try {
+    const res = await fetch('/api/status');
+    const d = await res.json();
+    lastData = d;
+    const m = d.metrics || {};
+    const g = d.gpu || {};
+    const h = d.host || {};
+
+    const navStatus = document.getElementById('nav-status');
+    const stxt = document.getElementById('status-text');
+    const bLink = document.getElementById('basalt-link');
+    if (d.server.healthy) {
+      bLink.style.display = d.server.mode.startsWith('basalt') ? 'inline-flex' : 'none';
+      navStatus.className = 'nav-status live';
+      stxt.textContent = (m.ok && m.live.state === 'generating')
+        ? `Generating · ${m.live.tok_s} t/s`
+        : `Ready · ${d.server.mode}`;
+    } else if (d.server.running) {
+      bLink.style.display = 'none';
+      navStatus.className = 'nav-status live';
+      stxt.textContent = `Loading · ${d.server.mode}`;
+    } else if (!d.wsl_running) {
+      bLink.style.display = 'none';
+      navStatus.className = 'nav-status';
+      stxt.textContent = 'Gaming Mode · WSL Off';
+    } else {
+      bLink.style.display = 'none';
+      navStatus.className = 'nav-status';
+      stxt.textContent = 'Stopped · WSL Idle';
+    }
+
+    const tps = m.ok ? m.live.tok_s : 0.0;
+    const activeSlots = m.ok ? m.live.slots_active : 0;
+    const totalSlots = m.ok ? m.live.slots_total : 8;
+    const slotPct = Math.round((activeSlots / Math.max(1, totalSlots)) * 100);
+    document.getElementById('live-tps').textContent = tps.toFixed(1);
+    document.getElementById('phase-inline').textContent = m.ok
+      ? (m.live.state === 'generating' ? `· ${m.live.phase || 'decoding'}` : '· standby')
+      : (d.wsl_running ? '· stopped' : '· gaming mode');
+    document.getElementById('best-tps').textContent = m.ok && m.best.decode_tok_s ? `${m.best.decode_tok_s} t/s` : '—';
+    document.getElementById('prefill-tps').textContent = m.ok && m.best.prefill_tok_s ? `${fmtNum(m.best.prefill_tok_s)} t/s` : '—';
+    document.getElementById('slots-txt').textContent = `${activeSlots} / ${totalSlots}`;
+    document.getElementById('slot-pct-big').innerHTML = `${slotPct}<span>%</span>`;
+    document.getElementById('slot-strip').innerHTML = Array.from({length: totalSlots}, (_, i) =>
+      `<div class="slot-box ${i < activeSlots ? 'on' : ''}"></div>`
+    ).join('');
+    document.getElementById('eng-ctx').textContent =
+      m.ok && m.engine.max_context ? `${Math.round(m.engine.max_context/1024)}K · ${m.engine.kv.toUpperCase()}` : '—';
+    document.getElementById('slot-foot').innerHTML = m.ok
+      ? `<strong>${activeSlots}</strong> active · ${m.live.queue_depth} queued · DFlash2 spec ${m.engine.spec}`
+      : 'Engine offline';
+
+    if (g.ok) {
+      document.getElementById('gpu-util-big').innerHTML = `${g.util_pct}<span>%</span>`;
+      document.getElementById('gpu-clocks').textContent = `${g.sm_clock_mhz} MHz`;
+      document.getElementById('mem-ctrl-bar').style.width = g.mem_util_pct + '%';
+      document.getElementById('mem-ctrl-pct').textContent = g.mem_util_pct + '%';
+      document.getElementById('pwr-bar').style.width = Math.min(100, g.power_pct) + '%';
+      document.getElementById('pwr-pct').textContent = Math.round(g.power_pct) + '%';
+      document.getElementById('fan-bar').style.width = g.fan_pct + '%';
+      document.getElementById('fan-pct').textContent = g.fan_pct + '%';
+      const pcie = m.ok && m.pcie ? ` · PCIe Gen${m.pcie.gen}×${m.pcie.width}` : '';
+      document.getElementById('gpu-therm').innerHTML =
+        `<strong>${g.temp_c}°C</strong> · <strong>${g.power_w}W</strong> / ${g.power_limit_w}W${pcie}`;
+
+      const totalGb = g.vram_total_mb / 1024;
+      const usedGb = g.vram_used_mb / 1024;
+      const freeGb = g.vram_free_mb / 1024;
+      document.getElementById('vram-pct-big').innerHTML = `${g.vram_pct.toFixed(1)}<span>%</span>`;
+      document.getElementById('vram-gb').textContent = `${usedGb.toFixed(1)} / ${totalGb.toFixed(1)} GiB`;
+      if (m.ok && m.vram_parts_gb && (m.vram_parts_gb.experts > 0 || m.vram_parts_gb.kv > 0)) {
+        const expP = (m.vram_parts_gb.experts / totalGb) * 100;
+        const kvP = (m.vram_parts_gb.kv / totalGb) * 100;
+        const othP = Math.max(0, g.vram_pct - expP - kvP);
+        document.getElementById('vram-exp').style.width = expP.toFixed(1) + '%';
+        document.getElementById('vram-kv').style.width = kvP.toFixed(1) + '%';
+        document.getElementById('vram-oth').style.width = othP.toFixed(1) + '%';
+        document.getElementById('vram-breakdown').innerHTML =
+          `Experts <strong>${m.vram_parts_gb.experts.toFixed(1)}G</strong> · KV <strong>${m.vram_parts_gb.kv.toFixed(1)}G</strong> · Free <strong>${freeGb.toFixed(1)}G</strong>`;
+      } else {
+        document.getElementById('vram-exp').style.width = '0%';
+        document.getElementById('vram-kv').style.width = '0%';
+        document.getElementById('vram-oth').style.width = g.vram_pct.toFixed(1) + '%';
+        document.getElementById('vram-breakdown').innerHTML =
+          `Windows / Desktop <strong>${usedGb.toFixed(1)}G</strong> · Free <strong>${freeGb.toFixed(1)}G</strong>`;
+      }
+    }
+
+    document.getElementById('host-ram-pct').innerHTML = `${h.ram_pct}<span>%</span>`;
+    document.getElementById('host-ram-gb').textContent = `${h.ram_used_gb} / ${h.ram_total_gb} GiB`;
+    document.getElementById('cpu-bar').style.width = h.cpu_pct + '%';
+    document.getElementById('cpu-pct').textContent = Math.round(h.cpu_pct) + '%';
+    if (d.wsl_running && d.wsl_ram.total_mb > 0) {
+      document.getElementById('wsl-bar').style.width = d.wsl_ram.pct + '%';
+      document.getElementById('wsl-pct').textContent = Math.round(d.wsl_ram.pct) + '%';
+      document.getElementById('wsl-foot').innerHTML =
+        `WSL 2: <strong>${(d.wsl_ram.used_mb/1024).toFixed(1)} / ${(d.wsl_ram.total_mb/1024).toFixed(1)} GiB</strong> · PLE in DDR5`;
+    } else {
+      document.getElementById('wsl-bar').style.width = '0%';
+      document.getElementById('wsl-pct').textContent = '0%';
+      document.getElementById('wsl-foot').textContent = 'WSL 2 shut down — 100% RAM available to Windows';
+    }
+
+    document.getElementById('chart-tps-lbl').textContent = `${tps.toFixed(1)} tok/s live`;
+    document.getElementById('chart-gpu-lbl').textContent = g.ok ? `Compute ${g.util_pct}% · Power ${g.power_w}W (${Math.round(g.power_pct)}%)` : '—';
+    drawCharts(d);
+    drawExperts(d);
+
+    document.getElementById('tot-reqs').textContent = m.ok ? fmtNum(m.totals.requests) : '—';
+    document.getElementById('tot-gen').textContent = m.ok ? fmtNum(m.totals.written) : '—';
+    document.getElementById('tot-prompt').textContent = m.ok ? fmtNum(m.totals.prompt) : '—';
+    document.getElementById('tot-cache').textContent = m.ok ? `${m.totals.cache_pct}%` : '—';
+    document.getElementById('endpoint').textContent = d.endpoint;
+
+    const activeMode = d.server.running ? d.server.mode : '';
+    const modeMap = {
+      'basalt-v073-256k': 'basalt:v073_256k',
+      'basalt-v073-512k': 'basalt:v073_512k',
+      'basalt-rc3-hermes-64k': 'basalt:rc3_hermes_64k',
+      'basalt-rc3-hermes-131k': 'basalt:rc3_hermes_131k',
+      'basalt-swarm-64k': 'basalt:swarm64k',
+      'basalt-swarm-131k': 'basalt:swarm131k',
+      'basalt-long-262k': 'basalt:long262k',
+      'basalt-fast-8k': 'basalt:fast8k',
+    };
+    document.getElementById('models-list').innerHTML = d.models.map(mdl => {
+      const isActive = activeMode && modeMap[mdl.id] === activeMode;
+      return `<div class="profile-row ${isActive ? 'active' : ''}">
+        <div>
+          <div class="p-name">
+            ${mdl.name.replace(/^Basalt:\s*/, '')}
+            ${isActive ? '<span class="p-tag active">Active</span>' : `<span class="p-tag">${mdl.badge || ''}</span>`}
+          </div>
+          <div class="p-desc">${mdl.description}</div>
+        </div>
+        <button class="btn-light ${isActive ? '' : 'primary'}" ${busy ? 'disabled' : ''} onclick="startModel('${mdl.id}')">
+          ${isActive ? 'Restart' : 'Start'}
+        </button>
+      </div>`;
+    }).join('');
+
+    const tbody = document.getElementById('req-tbody');
+    if (m.ok && m.requests && m.requests.length) {
+      tbody.innerHTML = m.requests.map(r => `
+        <tr>
+          <td class="mono">s${r.slot}</td>
+          <td class="r mono">${fmtNum(r.prompt_tokens)}</td>
+          <td class="r mono">${r.cache_pct.toFixed(0)}%</td>
+          <td class="r mono">${fmtNum(r.output_tokens)}</td>
+          <td class="r mono ${r.decode_tok_s >= 450 ? 'val-hi' : ''}">${r.decode_tok_s} t/s</td>
+          <td class="r mono">${r.ttft_s}s</td>
+          <td class="r mono">${r.draft_len}× (${r.accept_pct}%)</td>
+        </tr>
+      `).join('');
+    } else {
+      tbody.innerHTML = `<tr><td colspan="7" class="empty">${d.server.healthy ? 'Standby — waiting for requests.' : 'Start a Basalt profile to inspect request telemetry.'}</td></tr>`;
+    }
+
+    const logEl = document.getElementById('logs');
+    const atBottom = logEl.scrollHeight - logEl.scrollTop <= logEl.clientHeight + 40;
+    logEl.textContent = d.logs || (d.wsl_running ? '(no logs yet)' : '(WSL 2 shut down — Gaming Mode active)');
+    if (atBottom) logEl.scrollTop = logEl.scrollHeight;
+  } catch (e) {
+    console.error(e);
+  }
+}
+
+async function startModel(id) {
+  busy = true;
+  setToast('Switching Basalt profile in WSL 2...');
+  const res = await fetch('/api/start', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({id})});
+  const d = await res.json();
+  setToast(d.ok ? d.message : ('Error: ' + d.error));
+  busy = false;
+  refresh();
+}
+
+async function doAction(url) {
+  busy = true;
+  setToast('Executing...');
+  const res = await fetch(url, {method:'POST'});
+  const d = await res.json();
+  setToast(d.ok ? d.message : ('Error: ' + d.error));
+  busy = false;
+  refresh();
+}
+
+async function testPrompt() {
+  const el = document.getElementById('test-result');
+  el.textContent = 'Running...';
+  const res = await fetch('/api/test', {method:'POST'});
+  const d = await res.json();
+  el.textContent = d.ok ? d.message : ('Error: ' + d.error);
+}
+
+function copyEndpoint() {
+  navigator.clipboard.writeText(document.getElementById('endpoint').textContent);
+  setToast('Copied http://127.0.0.1:30000/v1');
+}
+
+function setToast(msg) { document.getElementById('toast').textContent = msg; }
+
+refresh();
+setInterval(refresh, 1500);
+</script>
+</body>
+</html>
